@@ -132,7 +132,7 @@ var csvHeader = []string{
 func defaultAppConfig() appConfig {
 	return appConfig{
 		Server: serverConfig{
-			Port:    9091,
+			Port:    9092,
 			DataDir: "data",
 		},
 		Defaults: defaultConfig{

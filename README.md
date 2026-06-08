@@ -7,15 +7,15 @@ Fast offline-first day-trading risk calculator served by Go.
 ```bash
 go run .                 # serves using config.yaml
 go run . -config alt.yaml
-go run . -port 9092      # overrides config.yaml and PORT
-PORT=9092 go run .       # overrides config.yaml
+go run . -port 9093      # overrides config.yaml and PORT
+PORT=9093 go run .       # overrides config.yaml
 ```
 
 Press `Ctrl-C` to stop.
 
 ## iOS Offline Install
 
-iOS requires the app to be installed from an HTTPS URL for offline Home Screen launch. A local `http://192.168...:9091` server can open the app, but iOS will not keep it available after that server is offline.
+iOS requires the app to be installed from an HTTPS URL for offline Home Screen launch. A local `http://192.168...:9092` server can open the app, but iOS will not keep it available after that server is offline.
 
 This repo deploys the static app in `web/` to GitHub Pages. After the Pages workflow finishes, open:
 
@@ -31,7 +31,7 @@ Defaults live in `config.yaml`:
 
 ```yaml
 server:
-  port: 9091
+  port: 9092
   data_dir: data
 
 defaults:
