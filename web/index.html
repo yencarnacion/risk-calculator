@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Risk Calc">
+  <title>Risk Calculator</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Risk Calculator</h1>
+        <div class="statusline">
+          <span id="clock">--:--:--</span>
+          <span id="syncStatus" class="sync-dot">offline-ready</span>
+        </div>
+      </div>
+      <button id="settingsButton" class="icon-button" type="button" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13.5c.1-.5.1-1 .1-1.5s0-1-.1-1.5l2-1.5-2-3.5-2.4 1a7.8 7.8 0 0 0-2.6-1.5L14 2h-4l-.4 2.5A7.8 7.8 0 0 0 7 6L4.6 5l-2 3.5 2 1.5c-.1.5-.1 1-.1 1.5s0 1 .1 1.5l-2 1.5 2 3.5 2.4-1a7.8 7.8 0 0 0 2.6 1.5L10 22h4l.4-2.5A7.8 7.8 0 0 0 17 18l2.4 1 2-3.5-2-1.5ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"/></svg>
+      </button>
+    </header>
+
+    <section class="calculator">
+      <div class="field ticker-field">
+        <label for="ticker">Ticker</label>
+        <input id="ticker" autocomplete="off" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="optional">
+      </div>
+
+      <fieldset class="segmented" aria-label="Grade">
+        <legend>Grade</legend>
+        <button type="button" class="segment is-selected" data-grade="A+">A+</button>
+        <button type="button" class="segment" data-grade="A">A</button>
+        <button type="button" class="segment" data-grade="B">B</button>
+        <button type="button" class="segment" data-grade="C">C</button>
+      </fieldset>
+
+      <fieldset class="segmented" aria-label="Direction">
+        <legend>Side</legend>
+        <button type="button" class="segment is-selected" data-direction="long">Long</button>
+        <button type="button" class="segment" data-direction="short">Short</button>
+      </fieldset>
+
+      <div class="price-grid">
+        <div class="field">
+          <label for="price">Price</label>
+          <input id="price" type="number" inputmode="decimal" step="0.0001" min="0" placeholder="0.00">
+        </div>
+        <div class="field">
+          <label for="stop">Stop</label>
+          <input id="stop" type="number" inputmode="decimal" step="0.0001" min="0" placeholder="0.00">
+        </div>
+      </div>
+
+      <div id="warning" class="warning" hidden></div>
+
+      <section class="result-panel" aria-live="polite">
+        <div class="metric primary">
+          <span>Shares</span>
+          <strong id="shares">0</strong>
+        </div>
+        <div class="metric">
+          <span>Risk</span>
+          <strong id="riskAmount">$0</strong>
+        </div>
+        <div class="metric">
+          <span>Stop Dist.</span>
+          <strong id="stopDistance">$0.00</strong>
+        </div>
+        <div class="metric">
+          <span>Position</span>
+          <strong id="positionValue">$0</strong>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="saveTrade" class="save-button" type="button">Save Trade</button>
+        <button id="clearForm" class="ghost-button" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="log-section">
+      <div class="section-title">
+        <h2>Today</h2>
+        <span id="logCount">0 trades</span>
+      </div>
+      <div id="logList" class="log-list"></div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog" id="settingsForm">
+      <header>
+        <h2>Settings</h2>
+        <button class="icon-button small" value="cancel" aria-label="Close" title="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z"/></svg>
+        </button>
+      </header>
+      <label class="setting-field">
+        <span>Daily stop</span>
+        <input id="dailyStop" type="number" inputmode="decimal" min="1" step="1">
+      </label>
+      <div class="risk-settings">
+        <label><span>A+</span><input data-risk-grade="A+" type="number" min="1" max="100" step="1"></label>
+        <label><span>A</span><input data-risk-grade="A" type="number" min="1" max="100" step="1"></label>
+        <label><span>B</span><input data-risk-grade="B" type="number" min="1" max="100" step="1"></label>
+        <label><span>C</span><input data-risk-grade="C" type="number" min="1" max="100" step="1"></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="save-button compact" value="default">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/defaults.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

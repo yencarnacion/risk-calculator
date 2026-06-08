@@ -1,0 +1,13 @@
+server:
+  port: 9091
+  data_dir: data
+
+defaults:
+  daily_stop: 3000.00
+
+formulas:
+  risk_percents:
+    "A+": 0.8000
+    A: 0.3000
+    B: 0.1500
+    C: 0.0500

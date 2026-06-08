@@ -1,0 +1,4 @@
+data/
+risk-calculator
+*.tmp
+.git-local/
