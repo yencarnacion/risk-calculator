@@ -7,6 +7,7 @@
     riskPercents: { "A+": 0.8, A: 0.3, B: 0.15, C: 0.05 }
   };
   const DEFAULT_SETTINGS = normalizeClientSettings(window.RISK_CALCULATOR_DEFAULT_SETTINGS || {}, BUILT_IN_DEFAULT_SETTINGS);
+  const API_BASE = new URL("api/", document.baseURI);
 
   const state = loadState();
   let selectedGrade = state.selectedGrade || "A+";
@@ -38,7 +39,7 @@
 
   function boot() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").then((registration) => {
+      navigator.serviceWorker.register("sw.js").then((registration) => {
         registration.update().catch(() => {});
       }).catch(() => {});
     }
@@ -111,7 +112,7 @@
 
   async function loadServerSettings() {
     try {
-      const res = await fetch("/api/settings", { cache: "no-store" });
+      const res = await fetch(apiURL("settings"), { cache: "no-store" });
       if (!res.ok) throw new Error("settings unavailable");
       settings = normalizeClientSettings(await res.json(), DEFAULT_SETTINGS);
       state.settings = settings;
@@ -312,7 +313,7 @@
   async function syncNow() {
     if (state.pendingSettings) {
       try {
-        const res = await fetch("/api/settings", {
+        const res = await fetch(apiURL("settings"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(state.pendingSettings)
@@ -334,7 +335,7 @@
       return;
     }
     try {
-      const res = await fetch("/api/trades/sync", {
+      const res = await fetch(apiURL("trades/sync"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ trades: dirty })
@@ -407,6 +408,10 @@
   function persist() {
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
     setSyncStatus(state.dirtyIds.length || state.pendingSettings ? "offline" : navigator.onLine ? "online" : "offline");
+  }
+
+  function apiURL(path) {
+    return new URL(path, API_BASE).toString();
   }
 
   function markDirty(clientId) {

@@ -13,6 +13,18 @@ PORT=9092 go run .       # overrides config.yaml
 
 Press `Ctrl-C` to stop.
 
+## iOS Offline Install
+
+iOS requires the app to be installed from an HTTPS URL for offline Home Screen launch. A local `http://192.168...:9091` server can open the app, but iOS will not keep it available after that server is offline.
+
+This repo deploys the static app in `web/` to GitHub Pages. After the Pages workflow finishes, open:
+
+```text
+https://yencarnacion.github.io/risk-calculator/
+```
+
+Then use Safari's **Add to Home Screen**. Open the installed app once while online so the offline cache is created.
+
 ## Config
 
 Defaults live in `config.yaml`:
