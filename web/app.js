@@ -2,7 +2,11 @@
   "use strict";
 
   const STORE_KEY = "risk-calculator-state-v1";
-  const DEFAULT_SETTINGS = normalizeClientSettings(window.RISK_CALCULATOR_DEFAULT_SETTINGS || {}, {});
+  const BUILT_IN_DEFAULT_SETTINGS = {
+    dailyStop: 3000,
+    riskPercents: { "A+": 0.8, A: 0.3, B: 0.15, C: 0.05 }
+  };
+  const DEFAULT_SETTINGS = normalizeClientSettings(window.RISK_CALCULATOR_DEFAULT_SETTINGS || {}, BUILT_IN_DEFAULT_SETTINGS);
 
   const state = loadState();
   let selectedGrade = state.selectedGrade || "A+";
@@ -34,7 +38,9 @@
 
   function boot() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register("/sw.js").then((registration) => {
+        registration.update().catch(() => {});
+      }).catch(() => {});
     }
     restoreDraft();
     bindEvents();
