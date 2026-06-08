@@ -1,0 +1,443 @@
+:root {
+  color-scheme: dark;
+  --bg: #101820;
+  --panel: #17212b;
+  --panel-2: #1f2b36;
+  --line: #334452;
+  --text: #f3f7f4;
+  --muted: #aeb9b3;
+  --green: #34d399;
+  --red: #fb7185;
+  --amber: #fbbf24;
+  --blue: #60a5fa;
+  --ink: #07100d;
+  --shadow: rgba(0, 0, 0, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  width: min(880px, 100%);
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 20px);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: 1.35rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+}
+
+.statusline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sync-dot {
+  color: var(--amber);
+}
+
+.sync-dot.online {
+  color: var(--green);
+}
+
+.sync-dot.offline {
+  color: var(--red);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.icon-button.small {
+  width: 38px;
+  height: 38px;
+}
+
+.icon-button svg {
+  width: 23px;
+  height: 23px;
+  fill: currentColor;
+}
+
+.calculator,
+.log-section,
+.settings-dialog {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px var(--shadow);
+}
+
+.calculator {
+  padding: 12px;
+}
+
+.field,
+.setting-field {
+  display: grid;
+  gap: 6px;
+}
+
+label,
+legend {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+input {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #0e151d;
+  color: var(--text);
+  font-size: 1.15rem;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+}
+
+.ticker-field {
+  margin-bottom: 10px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  min-width: 0;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+}
+
+.segmented[aria-label="Direction"] {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.segmented legend {
+  grid-column: 1 / -1;
+}
+
+.segment {
+  min-height: 49px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.segment.is-selected {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.warning {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  border-radius: 8px;
+  color: #ffe4a3;
+  background: rgba(251, 191, 36, 0.09);
+}
+
+.result-panel {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.metric {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(174, 185, 179, 0.22);
+  border-radius: 8px;
+  background: #111a22;
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.2rem;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric.primary {
+  grid-row: span 2;
+}
+
+.metric.primary strong {
+  font-size: clamp(2.4rem, 18vw, 5.2rem);
+}
+
+.actions,
+.dialog-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.save-button,
+.ghost-button {
+  min-height: 52px;
+  border-radius: 8px;
+  font-weight: 850;
+}
+
+.save-button {
+  flex: 1;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: var(--ink);
+}
+
+.save-button.compact {
+  min-height: 46px;
+}
+
+.ghost-button {
+  min-width: 84px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.log-section {
+  margin-top: 14px;
+  padding: 12px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.section-title span {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.log-list {
+  display: grid;
+  gap: 8px;
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.trade-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(174, 185, 179, 0.18);
+  border-radius: 8px;
+  background: #111a22;
+}
+
+.trade-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.trade-title strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 850;
+}
+
+.trade-meta {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.exit-tools {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.exit-tools input {
+  width: 92px;
+  min-height: 38px;
+  padding: 7px 8px;
+  font-size: 0.94rem;
+}
+
+.exit-tools button {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.settings-dialog {
+  width: min(440px, calc(100% - 24px));
+  padding: 0;
+  color: var(--text);
+}
+
+.settings-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.settings-dialog form {
+  padding: 14px;
+}
+
+.settings-dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.risk-settings {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.risk-settings label {
+  display: grid;
+  gap: 5px;
+}
+
+.risk-settings input {
+  min-height: 44px;
+  padding: 8px;
+  text-align: center;
+}
+
+@media (min-width: 760px) {
+  .calculator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .ticker-field,
+  .result-panel,
+  .actions,
+  .warning {
+    grid-column: 1 / -1;
+  }
+
+  .result-panel {
+    grid-template-columns: 1.2fr repeat(3, 1fr);
+  }
+
+  .metric.primary {
+    grid-row: auto;
+  }
+
+  .metric.primary strong {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .shell {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .trade-row {
+    grid-template-columns: 1fr;
+  }
+
+  .exit-tools input {
+    flex: 1;
+    width: auto;
+  }
+}
